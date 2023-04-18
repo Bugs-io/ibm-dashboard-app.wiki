@@ -13,7 +13,7 @@ typescript: {
 },
 ```
 
-This is not good, ideally we don't want any TS errors, so in future issues we need to considarate to start doing our own complementary interfaces for the components of Carbon Design that lack typing.
+This is not good, ideally we don't want any TS errors, so, in future issues we need to considarate to start doing our own complementary interfaces for the components of Carbon Design that lack typing.
 
 ## "module not resolve" during Vercel Deploy and/or Next build logs
 It turns out that when changing the casing on a file, GitHub decides to ignore this, however it is important to us since there is a lot of casing conventions on NextJS.
