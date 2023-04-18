@@ -50,3 +50,12 @@ In that snippet we are using the `Link` from `next/js` for functionality, but av
 This approach works in runtime, but it messes up the hydration between SSR and CSR of NextJS, because the stack is conflicting. Essentially, Carbon Design's `Link` is in reality an anchor tag (`<a>`). And this is conflicting with NextJS, causing a [react hydration error](https://nextjs.org/docs/messages/react-hydration-error).
 
 Therefore I've created our own clone of the Carbon Design's `Link` but using NextJS' one.
+
+
+## When Vercel Deploy/Next build logs "Module not resolve"
+It turns out that when changing the casing on a file, GitHub decides to ignore this, however it is important to us since there is a lot of casing conventions on NextJS.
+### Solution:
+Edit the git configuration by running this command:
+```bash
+git config core.ignorecase false
+```
