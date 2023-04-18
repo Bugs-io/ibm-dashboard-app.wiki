@@ -1,7 +1,8 @@
 ## Landing Pages
-For Landing pages, such as Login and Sign Up first first use the component LandingLayout:
-For example, to create the Sign Up page:
-- Create the file `signUp.tsx` in the `pages` directory.
+When building landing pages, such as Login and Sign Up, first use the component `LandingLayout`.
+
+For example, to create a Login page:
+- Create the file `login.tsx` in the `pages` directory.
 - Then make sure to build the sign up page around the LandingLayout component:
 ```tsx
 //Any imports
@@ -18,8 +19,12 @@ const Login = () => {
 export default Login;
 ```
 
+<br>
+
 ## Links
 **Use our own `CarbonLink` from the `components` folder!!!**
+
+### Explanation
 
 Links are tricky... Ideally, any link to an external site or to another page whithin our app needs to be called using the `Link` component from `next/link`.
 
@@ -40,8 +45,8 @@ const MyComponent = () => {
 export default MyComponent;
 ```
 
-In that snippet we are using the `Link` from `next/js` for functionaly, but avoiding all its style, whilst `CarbonLink` (in reality `Link` from `carbon-components-react`) is used only for looks.
+In that snippet we are using the `Link` from `next/js` for functionality, but avoiding all of its styles. Meanwhile, `CarbonLink` (in reality `Link` from `carbon-components-react`) is used only for looks.
 
-This approach works in runtime, but it messes up the hydration between SSR and CSR of NextJS, because the stack is conflicting. Essentially, Carbon Design's `Link` is inreality an anchor tag (`<a>`). And this is conflicting with NextJS, causing a [react hydration error](https://nextjs.org/docs/messages/react-hydration-error).
+This approach works in runtime, but it messes up the hydration between SSR and CSR of NextJS, because the stack is conflicting. Essentially, Carbon Design's `Link` is in reality an anchor tag (`<a>`). And this is conflicting with NextJS, causing a [react hydration error](https://nextjs.org/docs/messages/react-hydration-error).
 
 Therefore I've created our own clone of the Carbon Design's `Link` but using NextJS' one.
